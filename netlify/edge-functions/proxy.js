@@ -25,7 +25,7 @@ export default async (request) => {
 
   if (url.pathname.endsWith("/chat/completions")) {
     const body = await request.json();
-    const model = body.model || "gemini-flash-latest";
+    const model = (body.model && (body.model.startsWith("gemini") || body.model.startsWith("gemma"))) ? body.model : "gemini-flash-latest";
     const contents = [];
     let systemInstruction = undefined;
 
